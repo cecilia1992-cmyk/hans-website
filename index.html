@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HANS 汉声 · THE VOICE OF WUHAN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Noto+Serif+SC:wght@300;400;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f4ed;
+    --cream-deep: #efe9da;
+    --black: #111010;
+    --yellow: #f0e430;
+    --yellow-soft: #f7ef6a;
+    --yellow-pale: #faf8cc;
+    --green: #2d8c5e;
+    --blue: #2057a7;
+    --dim: #666;
+    --dim-light: #999;
+    --card: #fff;
+    --border: #e0d9cc;
+    --border-dark: #ccc5b5;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--black);
+    font-family: 'Noto Serif SC', serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.1rem 3rem;
+    background: rgba(247,244,237,0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1.5px solid var(--border-dark);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.15em;
+    color: var(--black);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .nav-logo .dot {
+    display: inline-block;
+    width: 8px; height: 8px;
+    background: var(--yellow);
+    border-radius: 50%;
+    border: 1.5px solid var(--black);
+  }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul a {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--dim);
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--black); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: end;
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+    border-bottom: 2px solid var(--black);
+  }
+  .hero-left {
+    padding: 10rem 3rem 5rem;
+    position: relative; z-index: 2;
+  }
+  .hero-right {
+    background: var(--yellow);
+    height: 100%;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 5rem 3rem;
+    position: relative;
+    overflow: hidden;
+    border-left: 2px solid var(--black);
+  }
+  .hero-right-bg {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 20px,
+      rgba(0,0,0,0.04) 20px,
+      rgba(0,0,0,0.04) 21px
+    );
+  }
+  .hero-ticker-v {
+    position: absolute;
+    top: 0; right: 3rem;
+    writing-mode: vertical-rl;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 9rem;
+    letter-spacing: -0.02em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,0,0,0.12);
+    user-select: none;
+    line-height: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    color: var(--dim);
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    opacity: 0; animation: fadeUp 0.7s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1.5px;
+    background: var(--black);
+  }
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: 0.02em;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.7s 0.35s forwards;
+  }
+  .hero h1 .highlight {
+    background: var(--yellow);
+    padding: 0 0.15em;
+    display: inline;
+  }
+  .hero-sub {
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--dim);
+    max-width: 420px;
+    opacity: 0; animation: fadeUp 0.7s 0.5s forwards;
+  }
+
+  .hero-stats-block {
+    position: relative; z-index: 2;
+  }
+  .hero-stat {
+    padding: 1.5rem 0;
+    border-top: 1.5px solid rgba(0,0,0,0.2);
+    opacity: 0; animation: fadeUp 0.7s 0.6s forwards;
+  }
+  .hero-stat:last-child { border-bottom: 1.5px solid rgba(0,0,0,0.2); }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.8rem;
+    color: var(--black);
+    line-height: 1;
+  }
+  .stat-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(0,0,0,0.5);
+    letter-spacing: 0.08em;
+    margin-top: 0.2rem;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; }
+  .section-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    color: var(--dim-light);
+    text-transform: uppercase;
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 16px; height: 1.5px;
+    background: var(--black);
+  }
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    line-height: 1;
+    letter-spacing: 0.02em;
+    margin-bottom: 3rem;
+  }
+  .divider { height: 1.5px; background: var(--border-dark); margin: 0 3rem; }
+
+  /* IP SECTION */
+  .ip-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--black);
+    border: 1.5px solid var(--black);
+    margin-bottom: 1.5px;
+  }
+  .ip-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.25s;
+  }
+  .ip-card:hover { background: var(--yellow-pale); }
+  .ip-tag {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    color: var(--dim-light);
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+  .ip-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.4rem;
+  }
+  .ip-fans {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--green);
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+  }
+  .ip-desc { font-size: 0.88rem; color: var(--dim); line-height: 1.75; }
+
+  .ip-collab {
+    background: var(--black);
+    color: var(--cream);
+    border: 1.5px solid var(--black);
+    padding: 2.5rem 3rem;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 3rem;
+    align-items: center;
+  }
+  .ip-collab .ip-name { color: var(--yellow); }
+  .ip-collab .ip-fans { color: var(--yellow-soft); }
+  .ip-collab .ip-desc { color: rgba(247,244,237,0.6); }
+  .collab-badge {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    color: var(--yellow);
+    line-height: 1;
+    opacity: 0.2;
+    user-select: none;
+  }
+
+  /* MATRIX */
+  .matrix-wrap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--black);
+    border: 1.5px solid var(--black);
+  }
+  .matrix-cell {
+    background: var(--cream);
+    padding: 2rem;
+    transition: background 0.25s;
+  }
+  .matrix-cell:hover { background: var(--yellow-pale); }
+  .matrix-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 0.08em;
+    color: var(--blue);
+    margin-bottom: 0.8rem;
+  }
+  .matrix-detail { font-size: 0.82rem; color: var(--dim); line-height: 1.8; }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--black);
+    border: 1.5px solid var(--black);
+  }
+  .service-item {
+    background: var(--cream);
+    padding: 2rem 2rem 2.5rem;
+    transition: background 0.25s;
+  }
+  .service-item:hover { background: var(--yellow); }
+  .service-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: rgba(0,0,0,0.08);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .service-item:hover .service-num { color: rgba(0,0,0,0.15); }
+  .service-name {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+  .service-desc { font-size: 0.8rem; color: var(--dim); line-height: 1.7; }
+  .service-item:hover .service-desc { color: rgba(0,0,0,0.55); }
+
+  /* CASES */
+  .cases-intro {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 4rem;
+    align-items: start;
+    margin-bottom: 3.5rem;
+  }
+  .cases-intro p { font-size: 0.98rem; color: var(--dim); line-height: 1.95; }
+
+  .case-list {
+    display: flex; flex-direction: column;
+    border: 1.5px solid var(--black);
+    gap: 0;
+  }
+  .case-row {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 100px 1fr auto;
+    align-items: center;
+    padding: 1.4rem 2rem;
+    gap: 2rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .case-row:last-child { border-bottom: none; }
+  .case-row:hover { background: var(--yellow-pale); }
+  .case-id {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--dim-light);
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+  }
+  .case-title { font-size: 0.92rem; line-height: 1.5; }
+  .case-title small { display: block; font-size: 0.75rem; color: var(--dim-light); margin-top: 0.25rem; }
+  .case-metric {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--green);
+    text-align: right;
+    white-space: nowrap;
+  }
+  .case-metric small {
+    display: block;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    color: var(--dim-light);
+    text-align: right;
+    font-weight: 400;
+  }
+
+  /* AWARDS */
+  .awards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5px;
+    background: var(--black);
+    border: 1.5px solid var(--black);
+  }
+  .award-card {
+    background: var(--cream);
+    padding: 2.5rem;
+    transition: background 0.25s;
+  }
+  .award-card:hover { background: var(--yellow-pale); }
+  .award-card.wide { grid-column: span 2; background: var(--black); color: var(--cream); }
+  .award-card.wide:hover { background: #1a1a1a; }
+  .award-event {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.4rem;
+    letter-spacing: 0.04em;
+    color: var(--blue);
+    margin-bottom: 1.2rem;
+  }
+  .award-card.wide .award-event { color: var(--yellow); }
+  .award-list { list-style: none; }
+  .award-list li {
+    font-size: 0.84rem;
+    color: var(--dim);
+    line-height: 1.85;
+    padding-left: 1rem;
+    position: relative;
+  }
+  .award-card.wide .award-list li { color: rgba(247,244,237,0.65); }
+  .award-list li::before {
+    content: '▸';
+    position: absolute; left: 0;
+    color: var(--green);
+    font-size: 0.68rem;
+  }
+  .award-card.wide .award-list { columns: 2; gap: 3rem; }
+
+  /* PRICING */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1.5px solid var(--black);
+  }
+  .price-table th {
+    background: var(--black);
+    color: var(--cream);
+    font-family: 'Space Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 1.1rem 1.5rem;
+    text-align: left;
+    font-weight: 400;
+  }
+  .price-table td {
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    vertical-align: middle;
+    background: var(--cream);
+    transition: background 0.2s;
+  }
+  .price-table tr:hover td { background: var(--yellow-pale); }
+  .price-table tr:last-child td { border-bottom: none; }
+  .price-highlight {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    color: var(--green);
+  }
+  .price-note { font-size: 0.78rem; color: var(--dim-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--black);
+    color: var(--cream);
+    padding: 3.5rem 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 0.12em;
+  }
+  .footer-logo .dot-f {
+    display: inline-block;
+    width: 10px; height: 10px;
+    background: var(--yellow);
+    border-radius: 50%;
+    vertical-align: middle;
+    margin: 0 4px;
+  }
+  .footer-tagline {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(247,244,237,0.4);
+    letter-spacing: 0.18em;
+    margin-top: 0.5rem;
+  }
+  .footer-right {
+    text-align: right;
+    font-family: 'Space Mono', monospace;
+    font-size: 0.65rem;
+    color: rgba(247,244,237,0.4);
+    line-height: 2.2;
+  }
+
+  /* REVEAL */
+  .reveal {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.65s, transform 0.65s;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">HANS<span class="dot"></span>汉声</a>
+  <ul>
+    <li><a href="#ip">自有IP</a></li>
+    <li><a href="#services">服务</a></li>
+    <li><a href="#cases">案例</a></li>
+    <li><a href="#awards">荣誉</a></li>
+    <li><a href="#pricing">报价</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-eyebrow">武汉 · 新媒体内容营销服务商</p>
+    <h1>内容<br>驱动<br><span class="highlight">传播</span></h1>
+    <p class="hero-sub">30 亿流量制造者。内容 + 流量组合，助力客户高性价比传播，覆盖微信、小红书、抖音、微博全平台。</p>
+  </div>
+  <div class="hero-right">
+    <div class="hero-right-bg"></div>
+    <div class="hero-ticker-v">WUHAN</div>
+    <div class="hero-stats-block">
+      <div class="hero-stat">
+        <div class="stat-num">30亿+</div>
+        <div class="stat-label">累计传播流量</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">1000万+</div>
+        <div class="stat-label">协作IP全网用户</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">9项</div>
+        <div class="stat-label">核心传播服务</div>
+      </div>
+      <div class="hero-stat">
+        <div class="stat-num">多项金奖</div>
+        <div class="stat-label">虎啸奖 / 上海国际广告节</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- IP -->
+<section id="ip">
+  <div class="reveal">
+    <p class="section-label">自有 IP</p>
+    <h2>武汉的声音<br>就是我们</h2>
+  </div>
+  <div class="ip-grid reveal">
+    <div class="ip-card">
+      <p class="ip-tag">自有 IP · 主力账号</p>
+      <div class="ip-name">HANS 汉声</div>
+      <div class="ip-fans">全网用户 100万+</div>
+      <p class="ip-desc">武汉头部城市自媒体，为武汉发声。覆盖微信、视频号、抖音、微博，深耕城市文化与生活方式。</p>
+    </div>
+    <div class="ip-card">
+      <p class="ip-tag">自有 IP · 潮流生活</p>
+      <div class="ip-name">WHatPro</div>
+      <div class="ip-fans">全网用户 70万+</div>
+      <p class="ip-desc">武汉潮流生活自媒体，在武汉找点乐子。聚焦年轻潮流文化，连接城市年轻圈层。</p>
+    </div>
+  </div>
+  <div class="ip-collab reveal">
+    <div class="collab-badge">TOP1</div>
+    <div>
+      <p class="ip-tag" style="color:rgba(247,244,237,0.4);">协作 IP · 旗舰资源</p>
+      <div class="ip-name">武汉市文化和旅游局官微</div>
+      <div class="ip-fans">全网用户 1000万+ &nbsp;·&nbsp; 国内文旅政务新媒体 TOP1</div>
+      <p class="ip-desc">覆盖微信、微博、抖音、今日头条、Facebook、Twitter 等全平台，中央网信办专题调研关注。</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MATRIX -->
+<section>
+  <div class="reveal">
+    <p class="section-label">媒介矩阵</p>
+    <h2>链接优质媒介<br>精准捕获流量</h2>
+  </div>
+  <div class="matrix-wrap reveal">
+    <div class="matrix-cell">
+      <div class="matrix-title">央级媒体矩阵</div>
+      <p class="matrix-detail">人民日报 / 新华社 / 中国日报 / 中新社 / 人民网 / 央视网，共 30+ 核心央媒资源</p>
+    </div>
+    <div class="matrix-cell">
+      <div class="matrix-title">全国头部自媒体</div>
+      <p class="matrix-detail">三联生活周刊、看天下、果壳、星球研究所、时差岛、新周刊、南风窗，共 20+</p>
+    </div>
+    <div class="matrix-cell">
+      <div class="matrix-title">政务与官方媒体</div>
+      <p class="matrix-detail">湖北发布、湖北日报、武汉发布、长江日报、武汉市文化和旅游局</p>
+    </div>
+    <div class="matrix-cell">
+      <div class="matrix-title">武汉本地新媒体</div>
+      <p class="matrix-detail">微信 / 微博 / 抖音头部大号资源 100+，精准触达本地受众</p>
+    </div>
+    <div class="matrix-cell">
+      <div class="matrix-title">本地达人矩阵</div>
+      <p class="matrix-detail">抖音达人 300+，小红书达人 200+，覆盖全品类内容方向</p>
+    </div>
+    <div class="matrix-cell">
+      <div class="matrix-title">多平台整合投放</div>
+      <p class="matrix-detail">微信 · 抖音 · 微博 · 小红书 KOL 整合与投放，社区与电梯广告全渠道</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <p class="section-label">核心服务</p>
+    <h2>9项传播服务<br>解决营销难题</h2>
+  </div>
+  <div class="services-grid reveal">
+    <div class="service-item">
+      <div class="service-num">01</div>
+      <div class="service-name">全案整合营销</div>
+      <p class="service-desc">传播策略 + 内容制作 + 全网各平台流量组合，从诉求到传播一体化交付</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">02</div>
+      <div class="service-name">视频制作</div>
+      <p class="service-desc">TVC 广告片、企业宣传片、城市宣传片、商业短片，城市级制作水准</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">03</div>
+      <div class="service-name">自媒体广告</div>
+      <p class="service-desc">HANS 汉声、WHatPro 账号原生广告投放，深度融入内容生态</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">04</div>
+      <div class="service-name">新媒体代运营</div>
+      <p class="service-desc">微信公众号、视频号、抖音号全平台代运营，内容策划到数据增长</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">05</div>
+      <div class="service-name">媒体内容定制</div>
+      <p class="service-desc">新媒体作品、出版物、宣传册定制，深挖区域文旅特色制造爆款</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">06</div>
+      <div class="service-name">直播服务</div>
+      <p class="service-desc">内容直播 / 带货直播，创意策划联动央媒，GMV 亿级纪录保持者</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">07</div>
+      <div class="service-name">视觉创意</div>
+      <p class="service-desc">创意设计、摄影与文创设计，城市芭蕾到商业大片，荣获文旅创意大奖</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">08</div>
+      <div class="service-name">媒介代理</div>
+      <p class="service-desc">微信 / 抖音 / 微博 / 小红书各平台 KOL 整合与投放，社区与电梯广告</p>
+    </div>
+    <div class="service-item">
+      <div class="service-num">09</div>
+      <div class="service-name">活动策划</div>
+      <p class="service-desc">线下创意活动驱动线上传播，10万朵栀子花 / 樱花市集引爆千万级曝光</p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CASES -->
+<section id="cases">
+  <div class="cases-intro reveal">
+    <div>
+      <p class="section-label">合作案例</p>
+      <h2>让数字<br>说话</h2>
+    </div>
+    <p>每一个项目背后，都是一次从内容到流量的完整链路。我们不只做内容，我们制造事件。</p>
+  </div>
+  <div class="case-list reveal">
+    <div class="case-row">
+      <div class="case-id">整合营销<br>PROJECT 01</div>
+      <div class="case-title">"什么是武汉" 现象级城市营销<small>人民日报官微等 100+ 媒体密集打 CALL · 1条长图文 + 5条短视频 + 5张海报</small></div>
+      <div class="case-metric">2.9亿<small>3天全平台关注度</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">整合营销<br>PROJECT 02</div>
+      <div class="case-title">支付宝《快进吧！武汉》<small>武汉重启时刻，传递品牌温度 · 全国广告营销号作为经典案例分析</small></div>
+      <div class="case-metric">经典案例<small>行业标杆</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">整合营销<br>PROJECT 03</div>
+      <div class="case-title">"相约春天赏樱花" 文旅整合营销<small>获国家级媒体海量关注与转发</small></div>
+      <div class="case-metric">6000万+<small>一周全网曝光</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">媒体内容<br>PROJECT 01</div>
+      <div class="case-title">《武汉 32 张感恩海报》<small>线上线下掀起"感恩"暖流</small></div>
+      <div class="case-metric">5亿+<small>全网曝光量</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">视频制作<br>PROJECT 05</div>
+      <div class="case-title">城市宣传片《过早，人生大事》<small>继《乡愁》《过江》后，再度被 CCTV 翻牌</small></div>
+      <div class="case-metric">1000万+<small>全网播放量</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">直播服务<br>PROJECT 01</div>
+      <div class="case-title">2022 相约春天赏樱花全网大直播<small>人民日报、央视新闻等 40 余家平台联动</small></div>
+      <div class="case-metric">7000万<small>在线观看人次</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">直播服务<br>PROJECT 02</div>
+      <div class="case-title">武商集团上市 30 周年带货直播<small>15小时超长直播 · 打破全国商场直播纪录</small></div>
+      <div class="case-metric">9200万<small>GMV</small></div>
+    </div>
+    <div class="case-row">
+      <div class="case-id">活动策划<br>PROJECT 01</div>
+      <div class="case-title">送武汉人十万朵栀子花 × 小红书<small>1家小卖部 + 6辆小推车 + 40+ 本地小店联动全城</small></div>
+      <div class="case-metric">1000万+<small>小红书平台曝光</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- AWARDS -->
+<section id="awards">
+  <div class="reveal">
+    <p class="section-label">特别荣誉</p>
+    <h2>行业顶级奖项<br>持续验证</h2>
+  </div>
+  <div class="awards-grid reveal">
+    <div class="award-card">
+      <div class="award-event">第三届上海国际广告节</div>
+      <ul class="award-list">
+        <li>《武汉，你好》—— 抗疫公益广告视频广告类 金奖</li>
+        <li>《幸得有你，山河重振》—— 视频广告类 银奖</li>
+        <li>《在武汉，想念武汉》—— 视频广告类 银奖</li>
+        <li>《武汉 32 张感恩海报》—— 文案广告类 银奖</li>
+      </ul>
+    </div>
+    <div class="award-card">
+      <div class="award-event">第十一届虎啸奖</div>
+      <ul class="award-list">
+        <li>整合传播《什么是武汉》—— 政府机构及地产形象类 金奖</li>
+        <li>整合传播《什么是武汉》—— 自媒体营销类 银奖</li>
+        <li>整合传播《什么是武汉》—— 公关传播类 铜奖</li>
+        <li>《直播武汉，倾城时光》—— 自媒体营销类 银奖</li>
+        <li>《到武汉过周末》—— 旅游观光类 银奖</li>
+      </ul>
+    </div>
+    <div class="award-card wide">
+      <div class="award-event">第十二届虎啸奖</div>
+      <ul class="award-list">
+        <li>整合传播《武汉·在一起》—— 政府机构及地产形象类 金奖</li>
+        <li>整合传播《武汉·在一起》—— 整合营销类 银奖</li>
+        <li>《GIVE ME 5: 相见在武汉》—— 短视频创意类 银奖</li>
+        <li>《32张武汉感恩海报》—— 数字海报类 银奖</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="reveal">
+    <p class="section-label">服务报价</p>
+    <h2>透明定价<br>按需选择</h2>
+  </div>
+  <table class="price-table reveal">
+    <thead>
+      <tr>
+        <th>服务类型</th>
+        <th>具体内容</th>
+        <th>刊例价格</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>城市宣传片</td>
+        <td class="price-note">城市形象宣传片拍摄制作</td>
+        <td><span class="price-highlight">30万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>剧情片</td>
+        <td class="price-note">品牌剧情短片制作</td>
+        <td><span class="price-highlight">20万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>商业广告片</td>
+        <td class="price-note">TVC 商业广告拍摄</td>
+        <td><span class="price-highlight">15万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>商业空间短片</td>
+        <td class="price-note">商业项目宣传短视频</td>
+        <td><span class="price-highlight">8万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>HANS 汉声广告</td>
+        <td class="price-note">HANS 汉声账号原生广告内容</td>
+        <td><span class="price-highlight">10万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>特殊定制类</td>
+        <td class="price-note">特殊定制选题刊例</td>
+        <td><span class="price-highlight">20万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>图文广告</td>
+        <td class="price-note">图文内容制作及发布</td>
+        <td><span class="price-highlight">6万</span><span class="price-note"> 起/条</span></td>
+      </tr>
+      <tr>
+        <td>创意传播全案</td>
+        <td class="price-note">全案推广 · 创意策划 · 事件营销 · 公关活动 · 视频营销等多维度服务</td>
+        <td class="price-note">按具体项目报价</td>
+      </tr>
+      <tr>
+        <td>新媒体代运营</td>
+        <td class="price-note">微信公众号、抖音号、视频号代运营</td>
+        <td class="price-note">按具体项目报价</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">HANS<span class="dot-f"></span>汉声</div>
+    <div class="footer-tagline">THE VOICE OF WUHAN</div>
+  </div>
+  <div class="footer-right">
+    武汉头部新媒体内容营销服务商<br>
+    微信 · 小红书 · 抖音 · 微博<br>
+    © 2024 HANS 汉声
+  </div>
+</footer>
+
+<script>
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
